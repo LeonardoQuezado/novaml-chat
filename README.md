@@ -110,6 +110,7 @@ Verifica se o servidor está rodando.
 ---
 
 ## Estrutura do Projeto
+```
 
 novaml-chat/
 ├── rag/
@@ -121,6 +122,7 @@ novaml-chat/
 ├── main.py            # servidor FastAPI
 ├── .gitignore
 └── README.md
+```
 
 ---
 
