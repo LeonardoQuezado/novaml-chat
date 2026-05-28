@@ -35,7 +35,7 @@ venv\Scripts\activate
 
 ### 3. Instalar dependências
 ```bash
-pip install fastapi uvicorn langchain langchain-community langchain-chroma langchain-ollama langchain-text-splitters chromadb pypdf ollama
+pip install fastapi uvicorn langchain langchain-community langchain-chroma langchain-ollama langchain-text-splitters chromadb pypdf ollama pandas
 ```
 
 ---
@@ -81,21 +81,46 @@ Servidor disponível em: `http://127.0.0.1:8000`
 ## Endpoints
 
 ### POST /chat
-Envia uma pergunta ao assistente.
+Envia uma pergunta ao assistente. Se `session_id` for fornecido, o assistente usa o CSV carregado como contexto adicional.
 
-**Entrada:**
+**Entrada (sem CSV):**
 ```json
 {
-  "question": "O que é regressão linear?"
+  "question": "Qual algoritmo usar para classificar estrelas e galáxias?"
+}
+```
+
+**Entrada (com CSV):**
+```json
+{
+  "question": "Quais colunas do meu CSV são mais relevantes para classificação?",
+  "session_id": "uuid-retornado-pelo-upload"
 }
 ```
 
 **Saída:**
 ```json
 {
-  "answer": "Regressão linear é um método estatístico..."
+  "answer": "Com base nos dados do seu CSV..."
 }
 ```
+
+---
+
+### POST /upload-csv
+Faz upload de um arquivo CSV astronômico (ex: dados do SDSS). Retorna um `session_id` para usar nas próximas perguntas.
+
+**Entrada:** `multipart/form-data` com campo `file` (.csv)
+
+**Saída:**
+```json
+{
+  "session_id": "550e8400-e29b-41d4-a716-446655440000",
+  "summary": "Dimensões: 10000 linhas × 18 colunas\nColunas: objID, ra, dec, ..."
+}
+```
+
+---
 
 ### GET /health
 Verifica se o servidor está rodando.
@@ -111,15 +136,15 @@ Verifica se o servidor está rodando.
 
 ## Estrutura do Projeto
 ```
-
 novaml-chat/
 ├── rag/
-│   ├── init.py
-│   ├── chain.py       # monta o pipeline RAG
-│   └── ingest.py      # indexa os PDFs no ChromaDB
+│   ├── __init__.py
+│   ├── chain.py        # pipeline RAG com suporte a CSV
+│   ├── csv_handler.py  # processamento e sessões de CSV
+│   └── ingest.py       # indexa os PDFs no ChromaDB
 ├── data/
-│   └── docs/          # coloque os PDFs aqui
-├── main.py            # servidor FastAPI
+│   └── docs/           # coloque os PDFs aqui
+├── main.py             # servidor FastAPI
 ├── .gitignore
 └── README.md
 ```
