@@ -53,7 +53,7 @@ pip install fastapi uvicorn langchain langchain-community langchain-chroma langc
 
 ## Base de Conhecimento (PDFs)
 
-Os PDFs não estão incluídos no repositório. Baixe e coloque na pasta `data/docs/`:
+Os PDFs  estão incluídos no repositório. Mas qualquer erro, baixe e coloque na pasta `data/docs/`:
 
 | Arquivo | Descrição | Link |
 |--------|-----------|------|
